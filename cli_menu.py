@@ -5,8 +5,7 @@ def exibir_menu():
     mapa_versoes = {
         '1': ('2000', '0300'),
         '2': ('2007', '0400'),
-        '3': ('2008', '0500'),
-        '4': ('2011', '0502'),
+        '3': ('2011', '0502'),
     }
     
     input_dir = 'input_images'
@@ -19,10 +18,7 @@ def exibir_menu():
         print("\n" + "="*45)
         print("🛠️  NIST GENERATOR - CLI MENU")
         print("="*45)
-        print("1. Gerar NIST 2000 |  2. Gerar NIST 2007")
-        print("3. Gerar NIST 2008 |  4. Gerar NIST 2011")
-        print("5. Gerar NIST 2011 (XML)")
-        print("0. Sair")
+        print("1. Gerar NIST 2000\n" + "2. Gerar NIST 2007\n" + "3. Gerar NIST 2011\n" + "4. Gerar NIST 2008 (XML)\n" + "5. Gerar NIST 2011 (XML)\n" + "0. Sair")
         print("="*45)
         
         opcao = input("Escolha uma opção: ")
@@ -31,7 +27,7 @@ def exibir_menu():
             print("\nEncerrando...\n")
             break
 
-        if opcao not in mapa_versoes and opcao != '5':
+        if opcao not in mapa_versoes and opcao != '5' and opcao != '4':
             print("\n[-] Opção inválida.")
             continue
 
@@ -64,6 +60,12 @@ def exibir_menu():
                 caminho_saida = os.path.join(output_dir, f"{nome_base}_{versao_nome}.nist")
                 
                 caminho_final = GeradorNist.gerar_binario(caminho_imagem, caminho_saida, codigo)
+                print(f"\n[+] SUCESSO: Arquivo salvo em:\n  -> {caminho_final}")
+                
+            elif opcao == '4':
+                caminho_saida = os.path.join(output_dir, f"{nome_base}_2008_XML.xml")
+                
+                caminho_final = GeradorNist.gerar_xml_2008(caminho_imagem, caminho_saida)
                 print(f"\n[+] SUCESSO: Arquivo salvo em:\n  -> {caminho_final}")
             
             elif opcao == '5':

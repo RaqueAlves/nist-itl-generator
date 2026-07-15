@@ -58,3 +58,29 @@ class GeradorNist:
             f.write(xml_conteudo)
 
         return os.path.abspath(nome_saida)
+    
+    @staticmethod
+    def gerar_xml_2008(caminho_imagem, nome_saida):
+        """Gera um arquivo XML (2008) com a imagem em Base64."""
+        if not os.path.exists(caminho_imagem):
+            raise FileNotFoundError(f"Imagem base '{caminho_imagem}' não encontrada.")
+
+        with open(caminho_imagem, 'rb') as f:
+            imagem_b64 = base64.b64encode(f.read()).decode('utf-8')
+
+        xml_conteudo = f"""<?xml version="1.0" encoding="UTF-8"?>
+<itl:NISTBiometricInformationExchangePackage xmlns:itl="http://biometrics.nist.gov/standard/2008">
+    <itl:PackageInformationRecord>
+        <itl:TransactionVersionText>0500</itl:TransactionVersionText>
+    </itl:PackageInformationRecord>
+    <itl:PackageFacialAndSMTImageRecord>
+        <itl:FaceImage>
+            <itl:ImageData>{imagem_b64}</itl:ImageData>
+        </itl:FaceImage>
+    </itl:PackageFacialAndSMTImageRecord>
+</itl:NISTBiometricInformationExchangePackage>"""
+
+        with open(nome_saida, 'w', encoding='utf-8') as f:
+            f.write(xml_conteudo)
+
+        return os.path.abspath(nome_saida)
